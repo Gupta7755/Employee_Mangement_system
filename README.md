@@ -20,10 +20,10 @@ Flask-Development/
 │   ├── utils/
 │   └── __init__.py
 │
-├── uploads/
+├── migrations/
+├── app.py
 ├── config.py
 ├── requirements.txt
-├── run.py
 └── README.md
 ```
 
@@ -52,7 +52,7 @@ python3 --version
 # 📥 Clone Repository
 
 ```bash
-git clone https://github.com/Gagan47raj/Flask-Development.git
+git clone https://github.com/Gupta7755/Employee_Mangement_system.git
 ```
 
 Move inside the project
@@ -233,56 +233,46 @@ pip install python-dotenv
 
 # 💻 Common Commands
 
-Create virtual environment
+Use these shortcuts while working on the project:
 
 ```bash
 python -m venv venv
 ```
 
-Activate
-
-Windows
+Windows:
 
 ```cmd
 venv\Scripts\activate
 ```
 
-Linux/macOS
+Linux/macOS:
 
 ```bash
 source venv/bin/activate
 ```
 
-Install requirements
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run application
+Run the app:
 
 ```bash
-python run.py
+python app.py
 ```
 
-Deactivate
-
-```bash
-deactivate
-```
-
----
-
-# 📦 Generate requirements.txt
+To update dependencies later:
 
 ```bash
 pip freeze > requirements.txt
 ```
 
-Install from requirements
+Deactivate the environment:
 
 ```bash
-pip install -r requirements.txt
+deactivate
 ```
 
 ---
@@ -335,9 +325,9 @@ If this repository helped you learn Flask, consider giving it a ⭐ on GitHub.
 
 # 👨‍💻 Author
 
-**Gagan Rajput**
+**Rahul Kumar**
 
 GitHub:
-https://github.com/Gagan47raj
+https://github.com/Gupta7755/Employee_Mangement_system.git
 
 Happy Coding! 🚀
