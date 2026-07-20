@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block content %}
+<!-- <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Salary</th>
+        </tr>
+
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.name|upper }}</td>
+            <td>{{ emp.salary }}</td>
+        </tr>
+        {% endfor %}
+    </table> -->
+
+<a href="/employee/register" class="btn btn-primary mx-3 my-3">Add Employee</a>
+
+<table class="table table-hover mx-auto table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th scope="col">Name</th>
+      <th scope="col">Department</th>
+      <th scope="col">Salary</th>
+      <th scope="col">action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for emp in employees_list %}
+    <tr>
+      <td>{{emp.name}}</td>
+      <td>{{emp.department}}</td>
+      <td>{{emp.salary}}</td>
+      <td>{{emp.email}}</td>
+      <td>
+        <a href="/employee/edit/{{emp.id}}" class="btn btn-primary">Edit</a>
+        <a href="/employee/delete/{{emp.id}}" class="btn btn-danger">Delete</a>
+        <a href="/employee/view/{{emp.id}}" class="btn btn-success">View</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}
