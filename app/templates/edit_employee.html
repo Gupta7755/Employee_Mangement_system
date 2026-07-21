@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h3 class="mb-0">Edit Employee</h3>
+      </div>
+      <div class="card-body">
+        <form id="editEmployeeForm">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" id="name" name="name" class="form-control" value="{{ employee.name }}" required>
+            <small class="text-danger" id="nameError"></small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" id="email" name="email" class="form-control" value="{{ employee.email }}" required>
+            <small class="text-danger" id="emailError"></small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Salary</label>
+            <input type="number" step="0.01" id="salary" name="salary" class="form-control" value="{{ employee.salary }}" required>
+            <small class="text-danger" id="salaryError"></small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Department</label>
+            <input type="text" id="department" name="department" class="form-control" value="{{ employee.department }}" required>
+            <small class="text-danger" id="departmentError"></small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+            <small class="text-danger" id="passwordError"></small>
+          </div>
+          <button type="submit" class="btn btn-success">Update</button>
+          <a href="{{ url_for('employee.employee_list') }}" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal for messages -->
+<div class="modal fade" id="responseModal" tabindex="-1" aria-labelledby="responseModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="responseModalLabel">Message</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="responseModalBody">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" id="modalOkBtn" style="display:none;">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('editEmployeeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Clear previous errors
+    document.getElementById('nameError').textContent = '';
+    document.getElementById('emailError').textContent = '';
+    document.getElementById('salaryError').textContent = '';
+    document.getElementById('departmentError').textContent = '';
+    document.getElementById('passwordError').textContent = '';
+    
+    const formData = new FormData(this);
+    
+    fetch('{{ url_for("employee.employeeEdit", id=employee.id) }}', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+      const modal = new bootstrap.Modal(document.getElementById('responseModal'));
+      const modalBody = document.getElementById('responseModalBody');
+      const modalLabel = document.getElementById('responseModalLabel');
+      const modalOkBtn = document.getElementById('modalOkBtn');
+      
+      if (data.success) {
+        modalLabel.textContent = 'Success';
+        modalBody.innerHTML = '<div class="alert alert-success">' + data.message + '</div>';
+        modalOkBtn.style.display = 'block';
+        modalOkBtn.onclick = function() {
+          window.location.href = '{{ url_for("employee.employee_list") }}';
+        };
+      } else {
+        modalLabel.textContent = 'Error';
+        modalBody.innerHTML = '<div class="alert alert-danger">' + data.message + '</div>';
+        modalOkBtn.style.display = 'none';
+      }
+      modal.show();
+    })
+    .catch(error => {
+      const modal = new bootstrap.Modal(document.getElementById('responseModal'));
+      document.getElementById('responseModalLabel').textContent = 'Error';
+      document.getElementById('responseModalBody').innerHTML = '<div class="alert alert-danger">An unexpected error occurred. Please try again.</div>';
+      document.getElementById('modalOkBtn').style.display = 'none';
+      modal.show();
+    });
+  });
+</script>
+{% endblock %}

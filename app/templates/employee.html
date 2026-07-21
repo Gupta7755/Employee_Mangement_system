@@ -1,44 +1,126 @@
-{% extends "base.html" %} {% block content %}
-<!-- <table border="1">
-        <tr>
-            <th>Name</th>
-            <th>Salary</th>
-        </tr>
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold mb-1">Employee Directory</h2>
+      <p class="text-muted mb-0">Search, filter, sort, and browse employees with pagination.</p>
+    </div>
+    <a href="{{ url_for('employee.register_employee') }}" class="btn btn-primary">Add Employee</a>
+  </div>
 
-        {% for emp in employees %}
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Search & Filter</h5>
+      <form method="get" action="{{ url_for('employee.employee_list') }}" class="row g-3 align-items-end">
+        <div class="col-md-3">
+          <label class="form-label">Search</label>
+          <input type="text" class="form-control" name="search" value="{{ search }}" placeholder="Name, email, or department">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Department</label>
+          <select class="form-select" name="department">
+            <option value="">All Departments</option>
+            {% for dept in departments %}
+            <option value="{{ dept }}" {% if dept == department %}selected{% endif %}>{{ dept }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Min Salary</label>
+          <input type="number" class="form-control" name="min_salary" value="{{ min_salary if min_salary is not none else '' }}" placeholder="0">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Max Salary</label>
+          <input type="number" class="form-control" name="max_salary" value="{{ max_salary if max_salary is not none else '' }}" placeholder="500000">
+        </div>
+        <div class="col-md-1">
+          <label class="form-label">Sort By</label>
+          <select class="form-select" name="sort_by">
+            <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name</option>
+            <option value="email" {% if sort_by == 'email' %}selected{% endif %}>Email</option>
+            <option value="department" {% if sort_by == 'department' %}selected{% endif %}>Department</option>
+            <option value="salary" {% if sort_by == 'salary' %}selected{% endif %}>Salary</option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <label class="form-label">Order</label>
+          <select class="form-select" name="sort_order">
+            <option value="asc" {% if sort_order == 'asc' %}selected{% endif %}>Asc</option>
+            <option value="desc" {% if sort_order == 'desc' %}selected{% endif %}>Desc</option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <label class="form-label">Per Page</label>
+          <select class="form-select" name="per_page">
+            <option value="5" {% if per_page == 5 %}selected{% endif %}>5</option>
+            <option value="10" {% if per_page == 10 %}selected{% endif %}>10</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-success">Apply</button>
+          <a href="{{ url_for('employee.employee_list') }}" class="btn btn-outline-secondary">Reset</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="text-muted">Showing {{ pagination.first }}-{{ pagination.last }} of {{ pagination.total }} employees</div>
+    <div class="text-muted">Page {{ pagination.page }} of {{ pagination.pages }}</div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-hover align-middle shadow-sm rounded overflow-hidden">
+      <thead class="table-dark">
         <tr>
-            <td>{{ emp.name|upper }}</td>
-            <td>{{ emp.salary }}</td>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Department</th>
+          <th scope="col">Salary</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for emp in employees_list %}
+        <tr>
+          <td>{{ emp.name }}</td>
+          <td>{{ emp.email }}</td>
+          <td>{{ emp.department }}</td>
+          <td>${{ "%.2f"|format(emp.salary) }}</td>
+          <td>
+            <a href="{{ url_for('employee.employeeEdit', id=emp.id) }}" class="btn btn-sm btn-primary">Edit</a>
+            <a href="{{ url_for('employee.employeesDelete', id=emp.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this employee?');">Delete</a>
+            <a href="{{ url_for('employee.employeedetail', id=emp.id) }}" class="btn btn-sm btn-success">View</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="text-center py-4 text-muted">No employees found for the current criteria.</td>
         </tr>
         {% endfor %}
-    </table> -->
+      </tbody>
+    </table>
+  </div>
 
-<a href="/employee/register" class="btn btn-primary mx-3 my-3">Add Employee</a>
+  {% if pagination.pages > 1 %}
+  <nav aria-label="Employee pagination">
+    <ul class="pagination justify-content-center">
+      <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('employee.employee_list', page=pagination.prev_num, **query_params) }}">Previous</a>
+      </li>
 
-<table class="table table-hover mx-auto table-bordered">
-  <thead class="table-dark">
-    <tr>
-      <th scope="col">Name</th>
-      <th scope="col">Department</th>
-      <th scope="col">Salary</th>
-      <th scope="col">action</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for emp in employees_list %}
-    <tr>
-      <td>{{emp.name}}</td>
-      <td>{{emp.department}}</td>
-      <td>{{emp.salary}}</td>
-      <td>{{emp.email}}</td>
-      <td>
-        <a href="/employee/edit/{{emp.id}}" class="btn btn-primary">Edit</a>
-        <a href="/employee/delete/{{emp.id}}" class="btn btn-danger">Delete</a>
-        <a href="/employee/view/{{emp.id}}" class="btn btn-success">View</a>
-      </td>
-    </tr>
-    {% endfor %}
-  </tbody>
-</table>
+      {% for page_num in range(1, pagination.pages + 1) %}
+      <li class="page-item {% if page_num == pagination.page %}active{% endif %}">
+        <a class="page-link" href="{{ url_for('employee.employee_list', page=page_num, **query_params) }}">{{ page_num }}</a>
+      </li>
+      {% endfor %}
 
+      <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+        <a class="page-link" href="{{ url_for('employee.employee_list', page=pagination.next_num, **query_params) }}">Next</a>
+      </li>
+    </ul>
+  </nav>
+  {% endif %}
+</div>
 {% endblock %}

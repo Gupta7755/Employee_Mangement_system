@@ -1,25 +1,28 @@
 # Flask Development 🚀
 
-A beginner-friendly Flask development repository containing step-by-step examples for learning Flask, Jinja2 templates, Static Files, SQLAlchemy, Blueprints, Authentication, CRUD operations, File Uploads, and more.
+This project extends a Flask-based Employee Management System with advanced employee listing features such as pagination, search, sorting, filtering, and improved Bootstrap styling.
 
-This repository is designed for students and developers who want to master Flask from scratch and build production-ready web applications.
+## ✨ Implemented Features
+
+- Employee CRUD operations
+- Pagination with previous/next navigation and page numbers
+- Search by employee name, email, or department
+- Sorting by name, email, department, or salary in ascending/descending order
+- Department and salary-range filtering
+- Responsive Bootstrap UI with flash messages and empty-state handling
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 Flask-Development/
-│
 ├── app/
 │   ├── models/
 │   ├── routes/
 │   ├── templates/
 │   ├── static/
-│   ├── forms/
-│   ├── utils/
 │   └── __init__.py
-│
 ├── migrations/
 ├── app.py
 ├── config.py
@@ -29,195 +32,63 @@ Flask-Development/
 
 ---
 
-# 🛠 Prerequisites
+## 🛠 Prerequisites
 
 - Python 3.11+
+- MySQL server running locally
 - Git
-- VS Code (Recommended)
-
-Check your Python version
-
-```bash
-python --version
-```
-
-or
-
-```bash
-python3 --version
-```
 
 ---
 
-# 📥 Clone Repository
+## ⚙️ Setup
 
-```bash
-git clone https://github.com/Gupta7755/Employee_Mangement_system.git
-```
-
-Move inside the project
-
-```bash
-cd Flask-Development
-```
-
----
-
-# 🐍 Create Virtual Environment
-
-## Windows
-
-```bash
-python -m venv venv
-```
-
-Activate
-
-### Command Prompt
-
-```cmd
-venv\Scripts\activate
-```
-
-### PowerShell
+1. Create and activate a virtual environment
 
 ```powershell
-venv\Scripts\Activate.ps1
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
----
-
-## Linux / macOS
-
-```bash
-python3 -m venv venv
-```
-
-Activate
-
-```bash
-source venv/bin/activate
-```
-
----
-
-# 📦 Install Dependencies
-
-Upgrade pip
-
-```bash
-python -m pip install --upgrade pip
-```
-
-Install required packages
+2. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
+3. Create the database in MySQL
 
-# ▶️ Run the Flask Application
+```sql
+CREATE DATABASE ems_db;
+```
 
-Run the application
+4. Update the database connection in config.py if needed.
+
+5. Initialize the database
 
 ```bash
-python run.py
+python app.py
 ```
 
-or
-
-```bash
-flask run
-```
-
-Application will start on
-
-```
-http://127.0.0.1:5000
-```
+The app will run at http://127.0.0.1:5000.
 
 ---
 
-# 🔄 Deactivate Virtual Environment
+## 🔎 How to Use
 
-```bash
-deactivate
-```
-
----
-
-# 📌 Install New Package
-
-```bash
-pip install package_name
-```
-
-Update requirements
-
-```bash
-pip freeze > requirements.txt
-```
+- Visit /employee/list to view and manage employees.
+- Use the search and filter form to narrow the employee list.
+- Navigate through pages using the pagination controls.
 
 ---
 
-# 🗃 Database Setup
+## 🧪 Verification
 
-If using Flask SQLAlchemy
-
-Initialize database
-
-```python
-from app.models import db
-
-db.create_all()
-```
-
-Or using Flask Shell
+A basic route test is included in the tests folder. Run:
 
 ```bash
-flask shell
+python -m unittest tests.test_employee_routes
 ```
 
-```python
-from app.models import db
-db.create_all()
-```
-
----
-
-# 📂 Environment Variables (Optional)
-
-Create a `.env`
-
-```
-SECRET_KEY=your-secret-key
-FLASK_ENV=development
-FLASK_DEBUG=True
-```
-
-Install dotenv
-
-```bash
-pip install python-dotenv
-```
-
----
-
-# 📚 Topics will be Covered
-
-- Flask Introduction
-- Routing
-- URL Parameters
-- HTTP Methods
-- Templates (Jinja2)
-- Template Inheritance
-- Static Files
-- Forms
-- WTForms
-- Flash Messages
-- Sessions
-- Cookies
 - Blueprints
 - SQLAlchemy ORM
 - CRUD Operations
